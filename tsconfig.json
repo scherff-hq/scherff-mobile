@@ -1,0 +1,10 @@
+{
+  "extends": "./core/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "lib": ["ES2023", "DOM"],
+    "types": ["jest", "node"],
+    "skipLibCheck": true
+  },
+  "include": ["index.ts", "eslint.config.ts", "metro.config.js", "src", "scripts", "ota", "hot-updater.config.ts", "core/scripts/eslint-config.d.ts"]
+}

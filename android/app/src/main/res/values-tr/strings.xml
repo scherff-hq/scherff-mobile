@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Scherff</string>
+    <string name="channel_replies">Ajan cevapları</string>
+    <string name="channel_urgent">Acil</string>
+    <plurals name="unread_count">
+        <item quantity="one">%d yeni mesaj</item>
+        <item quantity="other">%d yeni mesaj</item>
+    </plurals>
+</resources>

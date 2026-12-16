@@ -1,0 +1,5 @@
+{
+  "extends": "../core/tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM"], "types": ["bun"], "skipLibCheck": true },
+  "include": ["."]
+}

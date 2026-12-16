@@ -1,0 +1,676 @@
+{
+  "ios": {
+    "engine": "hot-updater/interface@1",
+    "hash": "f793b859f5af0ca4c79be52f41eea346572bccfcdfa4edcd4fe712429306640e",
+    "sources": [
+      {
+        "type": "contents",
+        "id": "dependency:@dr.pogodin/react-native-fs",
+        "contents": "@dr.pogodin/react-native-fs@2.41.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "8bad04f30535952b7dbf5df40fd468cd0f0fb6268116b161b0245000c1577d5b"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@hot-updater/react-native",
+        "contents": "@hot-updater/react-native@1.2.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "bd2301e1cc923811dc44729d7f28f718e064caed0f0fc73dff5c5cfbc17b3318"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@react-native-async-storage/async-storage",
+        "contents": "@react-native-async-storage/async-storage@3.1.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "edfb52f8607692cb66abbf342992ef2e20f0d05aabd30bfc7d93207dd4969424"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@react-native-documents/picker",
+        "contents": "@react-native-documents/picker@12.1.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "d586dc371fa0fadf1d2dca908a5c1afdb825805366e92dfa02bb9c153d647d72"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-keychain",
+        "contents": "react-native-keychain@11.0.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "ed362d56e795fa85eaaf4f19d6ba0c9a26a7e9c7e8a40acc183559aa86faf956"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-nitro-image",
+        "contents": "react-native-nitro-image@0.15.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "4df0e809610baaa975b4efa8c83b4cf13abf5c135e9fc9d6596876b1a6e9368a"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-nitro-modules",
+        "contents": "react-native-nitro-modules@0.37.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "081e2713beef95baf226d1b001c409771f3b5891d8cfd1a6fc79e2526856c14d"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-safe-area-context",
+        "contents": "react-native-safe-area-context@5.11.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "ff1e5ab14fb87e9b84d9d46f803a18403f0923cf78951885244deaae9ecfe2bf"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-screens",
+        "contents": "react-native-screens@4.31.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "baf22ff33e520cea1b4b9039dc8261eb3dcc713ee14717929a8b2a1877c2e0cc"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-svg",
+        "contents": "react-native-svg@15.16.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "b1ac16043621cc4f630f2561a2335830cd5013d64b8c426c9c5cd411dd866256"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-vision-camera",
+        "contents": "react-native-vision-camera@5.2.5",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "bce5748e3cac0b35bbd48197047aeb204bf6a6e9b404b58a071ebcd2838a5798"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-vision-camera-barcode-scanner",
+        "contents": "react-native-vision-camera-barcode-scanner@5.2.5",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "4a16a4c34e86d616516d3b9cf60b1c584aa250deafb2e0bdb60a1f13f6720fe1"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-webview",
+        "contents": "react-native-webview@14.0.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "b6e313fdebf1d901e6145efa1f59e14fb8eeabfd40593615382222bbb09ebf9d"
+      },
+      {
+        "type": "contents",
+        "id": "runtime",
+        "contents": "react-native@0.88.2",
+        "reasons": [
+          "runtime"
+        ],
+        "hash": "961c91a44fc00a53bb4b8a7d6d83fe080d8a9b8ece4a1d12f421752fd42c7fde"
+      }
+    ]
+  },
+  "android": {
+    "engine": "hot-updater/interface@1",
+    "hash": "109278eed870c0f3de85e785c2ab0d2a474ba140ca131c8d38dac4896d562c61",
+    "sources": [
+      {
+        "type": "contents",
+        "id": "dependency:@dr.pogodin/react-native-fs",
+        "contents": "@dr.pogodin/react-native-fs@2.41.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "8bad04f30535952b7dbf5df40fd468cd0f0fb6268116b161b0245000c1577d5b"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@hot-updater/react-native",
+        "contents": "@hot-updater/react-native@1.2.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "bd2301e1cc923811dc44729d7f28f718e064caed0f0fc73dff5c5cfbc17b3318"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@react-native-async-storage/async-storage",
+        "contents": "@react-native-async-storage/async-storage@3.1.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "edfb52f8607692cb66abbf342992ef2e20f0d05aabd30bfc7d93207dd4969424"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:@react-native-documents/picker",
+        "contents": "@react-native-documents/picker@12.1.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "d586dc371fa0fadf1d2dca908a5c1afdb825805366e92dfa02bb9c153d647d72"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-keychain",
+        "contents": "react-native-keychain@11.0.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "ed362d56e795fa85eaaf4f19d6ba0c9a26a7e9c7e8a40acc183559aa86faf956"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-nitro-image",
+        "contents": "react-native-nitro-image@0.15.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "4df0e809610baaa975b4efa8c83b4cf13abf5c135e9fc9d6596876b1a6e9368a"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-nitro-modules",
+        "contents": "react-native-nitro-modules@0.37.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "081e2713beef95baf226d1b001c409771f3b5891d8cfd1a6fc79e2526856c14d"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-safe-area-context",
+        "contents": "react-native-safe-area-context@5.11.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "ff1e5ab14fb87e9b84d9d46f803a18403f0923cf78951885244deaae9ecfe2bf"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-screens",
+        "contents": "react-native-screens@4.31.0",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "baf22ff33e520cea1b4b9039dc8261eb3dcc713ee14717929a8b2a1877c2e0cc"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-svg",
+        "contents": "react-native-svg@15.16.2",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "b1ac16043621cc4f630f2561a2335830cd5013d64b8c426c9c5cd411dd866256"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-vision-camera",
+        "contents": "react-native-vision-camera@5.2.5",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "bce5748e3cac0b35bbd48197047aeb204bf6a6e9b404b58a071ebcd2838a5798"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-vision-camera-barcode-scanner",
+        "contents": "react-native-vision-camera-barcode-scanner@5.2.5",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "4a16a4c34e86d616516d3b9cf60b1c584aa250deafb2e0bdb60a1f13f6720fe1"
+      },
+      {
+        "type": "contents",
+        "id": "dependency:react-native-webview",
+        "contents": "react-native-webview@14.0.1",
+        "reasons": [
+          "native-dependency"
+        ],
+        "hash": "b6e313fdebf1d901e6145efa1f59e14fb8eeabfd40593615382222bbb09ebf9d"
+      },
+      {
+        "type": "contents",
+        "id": "runtime",
+        "contents": "react-native@0.88.2",
+        "reasons": [
+          "runtime"
+        ],
+        "hash": "961c91a44fc00a53bb4b8a7d6d83fe080d8a9b8ece4a1d12f421752fd42c7fde"
+      },
+      {
+        "type": "contents",
+        "id": "setting:android:hermesEnabled",
+        "contents": "true",
+        "reasons": [
+          "native-setting"
+        ],
+        "hash": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      },
+      {
+        "type": "contents",
+        "id": "setting:android:newArchEnabled",
+        "contents": "true",
+        "reasons": [
+          "native-setting"
+        ],
+        "hash": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/build.gradle",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "85e4a72fa3b32a65f0e77df40a3ec3e41f6f67c4638edb1e0915eb2e4b9f666c"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/e2e/res/xml/network_security_config.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "2abefbb048d79e2f05732ac3ea3de48c8032820b30efe473100c3b2843598227"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/AndroidManifest.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "db2dc069923f79f91668db59e8c5e4e790a78add8c31d4b1a3a87c1e182b4a83"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/assets/fonts/LICENSE_FONT.txt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/assets/fonts/Roboto-Medium.ttf",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "79343dc641a2e8d48a703a4667b71fc8dc6565cc8ce47dfc34fc52c12aadbf38"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/assets/fonts/Roboto-Regular.ttf",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "15256405ecb0d880678833a582760efad538ab2932318b52c8105b267d159459"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/assets/fonts/Roboto-SemiBold.ttf",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "32fe2086b0e54eca85a68eb74e3d89bb16a7ffe59085d6dc7d079f5b3c26d6ab"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/ApkInstallerModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "3569735e6af36674c630643dbe02be01b4d8b2e772f3f5ce136d228c878e467d"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/ApkInstallerPackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "7222850d5a343175d754d3696846005e612ec7b965443cd3e103ed89fe34c694"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/AppVisibility.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "3ef0aea17cf9e448c6948ef8ab76d550197bd61e0c2af4a11d9a1740fba2f6fb"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/InstallResultReceiver.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "1991f3ffcd6be90375b2873613f90a809f1b6d4090aa829931eb51017936b894"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/MainActivity.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "67407e2d2e2bfc1a62afd0c401c0c80e87ba7de5dfa366bedbd5afe8ffb98d29"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/MainApplication.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "70e1e07034fd27342d1f7bd32c3ece64f5af1e4333ef99b2d15423ce7e6b0732"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/PushModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "9727cd6084889ef3e96d597a3033279818ed4f14cb4b1eda752a49d2c9fe5bbe"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/PushNotifications.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "5019a6865525d139bb9c24f22d735700dd74ecd6bb81ca391c090d8d52028889"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/PushPackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "99e45181929735a82cea1c19e7746361341adff19706ca83e22b6d051a13dffa"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/PushTokenStore.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "d5243cc3683548902c4aa14a034678f3b027f44e0adb50a2b523d6e02a4228d4"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/ScherffMessagingService.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "fd41adc9d2476576f067301d182663d54be1f3d11a080649cb23beaa9a0070de"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/drawable/ic_launcher_background.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "b2b8fdad29ca3ce33cca410266de0d26b1135101e8dceed4eed45c44a4de457e"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/drawable/ic_stat_scherff.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "cc8fc921ab0d0e5b117bc531eabdf3059b09ab026e406b03844a1d8eeb3378dd"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "7de0107b4bcfb9ea8952d8796a3cae2f985da4e7d07db07fcb594bd69deecc33"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "7de0107b4bcfb9ea8952d8796a3cae2f985da4e7d07db07fcb594bd69deecc33"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "3a4d9945f8a4af704813f878a8c5bd446ac88f32c106bd13da4e441bffc29035"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "c855f72ffe0f4d94c0a70eb92d1693ac796d421205862d435bbb339e6d013b3b"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "6c25a66a1f61cb2c1b5248e7f28405eec81c52c5d262df9fc991a3cb46afe1ed"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "68ba8e0a9fe85f3c9c4be33036d0937be44c54794bf5d7f4b04f7a7a1e126e72"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "d7cd85d5ffe830da688327b2072bafe365146ffdae35a2f7b6649f5c601b8dea"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "bbff22bf3aaf6042c98c2676a22e71637da245082396e3d5efef20d13c7a9b82"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "662dcca99bf3cb6872031988a888cbbf8da7ba46351201fe854af4542c724702"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "2bc179e07e71f0cfb40f91663a73aef50473155ec37a190c388830058c8b0d52"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "3696fb563a1643100c20ac5664dfca62032a97addd42ed5beb7ea8e752aba6f3"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "67a50f70b0aea77fda4987540aef376682f44b3ea5ee4e6a81a482cf41f71b1c"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "17f19f30f5c4c9c728975e74fe633513ed734362f66b19a4829d8100960d9325"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "c2e21ea8e1656666e3a1448e81b58e52e78edae9a7f320148748c3f747751c7c"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "5e3d74d50db70e64c04dacc304fb4a5af47e0c90d801e3abc6e101197f7e23b4"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "337de8b270bd15c6525bf8e277f66f857403678e7dc8c223aa725cd689075d65"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "6e178c1ce54c6c430a731b7d3949860737936cb7142da4c2703ed11eb99173c6"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/values-tr/strings.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "e4f308f7c4d79bf5d0d6b789ddd8644dbe940388cf4476885111a651a81c89fb"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/values/colors.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "2b5ffcdf7dca54713ec0736eb66c2236b1273ea52a25300f5c76aabf7f2e9650"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/values/strings.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "10b451aaf3ba5e4beff076881b8f23d5cfe6896f7f6d3d09f292e68f4a4a6d8c"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/values/styles.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "8aff3212982ac75f4547016e284b15c2f310f20a684520b5875641094b8dde60"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/xml/data_extraction_rules.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "7578d504490ae7c0f127ce6b85128a0ff41cb8fc8d990838baf1920cda8ca10e"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/xml/network_security_config.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "dea35ebed76536c24c13f74036f02dc874f944147cb3a49c2ad0550f71e3e0c7"
+      },
+      {
+        "type": "file",
+        "filePath": "android/build.gradle",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "7c542e56aabf3fd4d85d51833bdf34de4c1e9ef72cfb9cf9d69219af61797fb8"
+      },
+      {
+        "type": "file",
+        "filePath": "android/gradle.properties",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "513948c723c9b38bf96a3c13069b04df9771b2d1ecc83a1a5b9ae5fba2f35c4a"
+      },
+      {
+        "type": "file",
+        "filePath": "android/gradle/wrapper/gradle-wrapper.properties",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "70fa201501995e6f45c0c475def71093f8115849344c48322ca997cfddba8534"
+      },
+      {
+        "type": "file",
+        "filePath": "android/settings.gradle",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "12c0c3fd1bacd8a2943471ed2e31d089d22de0185f9bc43eda9679885a6bcb27"
+      }
+    ]
+  },
+  "inputs": {
+    "adapter": "react-native-cli",
+    "fingerprintPackage": "@hot-updater/react-native",
+    "extraSources": {
+      "android": [
+        "android/app/src/**",
+        "android/app/build.gradle",
+        "android/app/proguard-rules.pro",
+        "android/build.gradle",
+        "android/settings.gradle",
+        "android/gradle.properties",
+        "android/gradle/wrapper/gradle-wrapper.properties",
+        "patches/**"
+      ]
+    }
+  }
+}

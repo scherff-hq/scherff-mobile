@@ -1,0 +1,7 @@
+core
+node_modules
+android
+build-out
+coverage
+bun.lock
+fingerprint.json

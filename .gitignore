@@ -1,0 +1,17 @@
+node_modules
+build-out
+coverage
+.DS_Store
+.env*
+!.env.example
+*.keystore
+android/app/google-services.json
+*.jks
+android/build
+android/app/build
+android/.gradle
+android/local.properties
+.idea
+.kotlin
+.hot-updater/output
+dist

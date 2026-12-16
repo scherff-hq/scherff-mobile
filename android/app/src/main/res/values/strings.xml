@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Scherff</string>
+    <string name="channel_replies">Agent replies</string>
+    <string name="channel_urgent">Urgent</string>
+    <plurals name="unread_count">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+</resources>

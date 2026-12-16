@@ -1,0 +1,96 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    entryFile = file("../../index.ts")
+    autolinkLibrariesWithApp()
+}
+
+def scherffSetting(String name) {
+    def value = project.findProperty(name) ?: System.getenv(name)
+    return value == null || value.toString().isEmpty() ? null : value.toString()
+}
+
+def versionProperties = new Properties()
+file("../version.properties").withInputStream { versionProperties.load(it) }
+
+def releaseSigningSettings = ["SCHERFF_KEYSTORE_FILE", "SCHERFF_KEYSTORE_PASSWORD", "SCHERFF_KEY_ALIAS", "SCHERFF_KEY_PASSWORD", "SCHERFF_OTA_PUBLIC_KEY_FILE"]
+def releaseSigningWanted = gradle.startParameter.taskNames.any { it.contains("Preview") || it.contains("Release") }
+if (releaseSigningWanted) {
+    def missing = releaseSigningSettings.findAll { scherffSetting(it) == null }
+    if (!missing.isEmpty()) {
+        throw new GradleException("Missing release signing settings: " + missing.join(", "))
+    }
+}
+
+def otaPublicKeyFile = scherffSetting("SCHERFF_OTA_PUBLIC_KEY_FILE")
+def otaPublicKey = otaPublicKeyFile == null ? "" : file(otaPublicKeyFile).text.trim()
+
+def gradleTasks = gradle.startParameter.taskNames.collect { it.toLowerCase() }
+def firebaseConfigWanted = gradleTasks.any { name ->
+    def task = name.substring(name.lastIndexOf(":") + 1)
+    !task.contains("e2e") && ["assemble", "bundle", "install", "package", "build"].any { task.startsWith(it) }
+}
+def firebaseConfig = file("google-services.json")
+if (firebaseConfigWanted && !firebaseConfig.exists()) {
+    throw new GradleException("Missing android/app/google-services.json: see docs/install/push-firebase.md")
+}
+if (firebaseConfig.exists() && !gradleTasks.any { it.contains("e2e") }) {
+    apply plugin: "com.google.gms.google-services"
+}
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.scherffhq.mobile"
+    defaultConfig {
+        applicationId "com.scherffhq.mobile"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode scherffSetting("SCHERFF_VERSION_CODE")?.toInteger() ?: (int) (System.currentTimeMillis() / 60000L)
+        versionName scherffSetting("SCHERFF_VERSION_NAME") ?: versionProperties.getProperty("scherffVersionName")
+        manifestPlaceholders = [otaPublicKey: otaPublicKey]
+    }
+    signingConfigs {
+        if (releaseSigningWanted) {
+            upload {
+                storeFile file(scherffSetting("SCHERFF_KEYSTORE_FILE"))
+                storePassword scherffSetting("SCHERFF_KEYSTORE_PASSWORD")
+                keyAlias scherffSetting("SCHERFF_KEY_ALIAS")
+                keyPassword scherffSetting("SCHERFF_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (releaseSigningWanted) signingConfig signingConfigs.upload
+        }
+        preview {
+            initWith release
+            applicationIdSuffix ".preview"
+            if (releaseSigningWanted) signingConfig signingConfigs.upload
+            matchingFallbacks = ["release"]
+        }
+        e2e {
+            initWith release
+            applicationIdSuffix ".e2e"
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ["release"]
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-messaging")
+}
