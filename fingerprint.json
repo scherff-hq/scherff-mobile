@@ -133,7 +133,7 @@
   },
   "android": {
     "engine": "hot-updater/interface@1",
-    "hash": "109278eed870c0f3de85e785c2ab0d2a474ba140ca131c8d38dac4896d562c61",
+    "hash": "b2294cd26be7bd79679101458b89a93f2d6b658aec05fa8f194032e4076c6eb0",
     "sources": [
       {
         "type": "contents",
@@ -301,7 +301,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "db2dc069923f79f91668db59e8c5e4e790a78add8c31d4b1a3a87c1e182b4a83"
+        "hash": "12b907dc8dbbe0c4d2b55079f3a495904857d96a45a0586d359d9fcb5e535774"
       },
       {
         "type": "file",
@@ -361,6 +361,22 @@
       },
       {
         "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/FileActionsModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "5145813c355aa789b57aa4fe9944b1f38588f0c7922e4b8f28485714aa315573"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/FileActionsPackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "98696eb0f2553d1a63773f72aa88f9ab546e0c8ceb86297d74bbc219f679143a"
+      },
+      {
+        "type": "file",
         "filePath": "android/app/src/main/java/com/scherffhq/mobile/InstallResultReceiver.kt",
         "reasons": [
           "extra-source"
@@ -381,7 +397,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "70e1e07034fd27342d1f7bd32c3ece64f5af1e4333ef99b2d15423ce7e6b0732"
+        "hash": "ff2c2c29b08581c2f39b785f5fbdaeea163818f57a89fbe841cf70713e09ccd2"
       },
       {
         "type": "file",
@@ -614,6 +630,14 @@
           "extra-source"
         ],
         "hash": "7578d504490ae7c0f127ce6b85128a0ff41cb8fc8d990838baf1920cda8ca10e"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/res/xml/file_paths.xml",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "3b836c4b3c2850d1b78801a0b40e73e45d7f7e87db078a9360e78b43ba63c887"
       },
       {
         "type": "file",
