@@ -120,6 +120,19 @@ describe('phone host', () => {
     expect(uri.startsWith('data:image/png;base64,')).toBe(true)
   })
 
+  it('fetches a video poster with the bearer and turns it into a data address', async () => {
+    const calls: { url: string; init: RequestInit | undefined }[] = []
+    const fetcher = (async (url: string, init?: RequestInit) => {
+      calls.push({ url, init })
+      return new Response(new Blob(['abc'], { type: 'image/jpeg' }))
+    }) as unknown as typeof fetch
+    const host = createPhoneHost(deps({ fetch: fetcher }))
+    const uri = await host.posterUrl('01HFILE')
+    expect(calls[0]?.url).toBe('https://hub.example.test/scherff/api/files/01HFILE/poster')
+    expect((calls[0]?.init?.headers as Record<string, string>).authorization).toBe(`Bearer ${TOKEN}`)
+    expect(uri.startsWith('data:image/jpeg;base64,')).toBe(true)
+  })
+
   it('fails the file address when the hub refuses', async () => {
     const host = createPhoneHost(deps({ fetch: (async () => new Response('no', { status: 404 })) as unknown as typeof fetch }))
     await expect(host.fileUrl('01HFILE')).rejects.toThrow('404')

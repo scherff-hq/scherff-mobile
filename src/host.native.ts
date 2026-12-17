@@ -134,6 +134,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
       await Share.share({ message: text })
     },
     fileUrl: async (fileId) => (await fetchFile(deps, fileId)).uri,
+    posterUrl: async (fileId) => (await fetchFile(deps, `${fileId}/poster`)).uri,
     download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
     ...(files === undefined ? {} : { files }),
     TerminalView,
