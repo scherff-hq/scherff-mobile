@@ -13,6 +13,7 @@ const ALLOWED = [
   '@react-native-documents/picker',
   '@dr.pogodin/react-native-fs',
   'react-native-vision-camera',
+  'react-native-webview',
   'react-native-vision-camera-barcode-scanner',
   '@hot-updater/react-native',
 ]

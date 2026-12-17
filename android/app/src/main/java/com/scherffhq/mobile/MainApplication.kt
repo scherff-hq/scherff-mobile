@@ -17,6 +17,7 @@ class MainApplication : Application(), ReactApplication {
       packageList = PackageList(this).packages.apply {
         add(ApkInstallerPackage())
         add(PushPackage())
+        add(FileActionsPackage())
       },
       jsBundleFilePath = HotUpdater.getJSBundleFile(applicationContext),
     )

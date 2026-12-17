@@ -2,7 +2,8 @@ import { Linking, Share } from 'react-native'
 import { errorCodes, isErrorWithCode, pick, saveDocuments } from '@react-native-documents/picker'
 import { CachesDirectoryPath, downloadFile, unlink } from '@dr.pogodin/react-native-fs'
 import { TerminalView } from '@scherff/ui'
-import type { KeyValue, PickedFile, UiHost } from '@scherff/ui'
+import type { KeyValue, LocalFiles, PickedFile, UiHost } from '@scherff/ui'
+import { createLocalFiles, nativeFileActions } from './app/files'
 import { createNativeSocketFactory } from './app/native-socket'
 import type { NativeSocketConstructor } from './app/native-socket'
 import { hubUrl } from './hub/address'
@@ -107,7 +108,19 @@ async function download(deps: PhoneHostDeps, fileId: string, name: string): Prom
   }
 }
 
+async function saveCached(files: LocalFiles, fileId: string, name: string): Promise<void> {
+  const uri = (await files.cached(fileId)) ?? (await files.fetch(fileId, name, { onProgress: () => undefined, signal: new AbortController().signal }))
+  await files.save(uri, name, '')
+}
+
+const FILE_CACHE_BYTES = 512 * 1024 * 1024
+
 export function createPhoneHost(deps: PhoneHostDeps): UiHost {
+  const native = nativeFileActions()
+  const files =
+    native === undefined
+      ? undefined
+      : createLocalFiles({ origin: hubOrigin(deps.credentials), token: deps.credentials.token, native, cacheLimit: FILE_CACHE_BYTES })
   return {
     platform: 'android',
     storage: mirrorStorage(deps.mirror),
@@ -119,7 +132,8 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
       await Share.share({ message: text })
     },
     fileUrl: async (fileId) => (await fetchFile(deps, fileId)).uri,
-    download: (fileId, name) => download(deps, fileId, name),
+    download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
+    ...(files === undefined ? {} : { files }),
     TerminalView,
     hub: { origin: hubOrigin(deps.credentials), auth: { bearer: deps.credentials.token } },
     socketFactory: createNativeSocketFactory(deps.credentials.token, deps.socket),
