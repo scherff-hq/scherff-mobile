@@ -36,13 +36,20 @@ export function parseLatest(value: unknown): ApkInfo | undefined {
   return { versionCode, versionName, sha256, size, url, notes }
 }
 
+export async function findApk(deps: ApkDeps): Promise<ApkInfo | undefined> {
+  const response = await deps.fetch(`${deps.baseUrl}/ota/apk/latest.json`, { headers: { 'cache-control': 'no-cache' } })
+  if (!response.ok) throw new Error(`the hub answered ${String(response.status)}`)
+  const latest = parseLatest(await response.json())
+  if (latest === undefined) throw new Error('the hub sent an unreadable update entry')
+  if (latest.versionCode <= deps.installedVersionCode) return undefined
+  if (new URL(latest.url).origin !== new URL(deps.baseUrl).origin)
+    throw new Error(`the update points at ${new URL(latest.url).origin}, not ${new URL(deps.baseUrl).origin}`)
+  return latest
+}
+
 export async function checkApk(deps: ApkDeps): Promise<ApkInfo | undefined> {
   try {
-    const response = await deps.fetch(`${deps.baseUrl}/ota/apk/latest.json`, { headers: { 'cache-control': 'no-cache' } })
-    if (!response.ok) return undefined
-    const latest = parseLatest(await response.json())
-    if (latest === undefined || latest.versionCode <= deps.installedVersionCode) return undefined
-    return new URL(latest.url).origin === new URL(deps.baseUrl).origin ? latest : undefined
+    return await findApk(deps)
   } catch {
     return undefined
   }

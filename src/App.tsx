@@ -15,7 +15,13 @@ import type { Ready } from './Root'
 function BundleUpdates({ manager }: { manager: Manager }): null {
   const view = useSyncExternalStore(manager.subscribe, manager.view)
   const base = updateBase(view.credentials?.hub)
-  useEffect(() => watchResume(() => stageBundle(base), AppState), [base])
+  useEffect(
+    () =>
+      watchResume(async () => {
+        await stageBundle(base)
+      }, AppState),
+    [base],
+  )
   return null
 }
 

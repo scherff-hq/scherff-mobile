@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { setUiLocale } from '@scherff/client'
 import { ConfirmScreen, OutdatedScreen, PairScreen, RevokedScreen, ScherffApp, systemLocale, tokens } from '@scherff/ui'
@@ -14,7 +14,8 @@ import { PushPermission } from './push/PushPermission'
 import { bindSession } from './push/session'
 import { UpdateBanner } from './updates/UpdateBanner'
 import { updateBase } from './updates/base'
-import { apkDeps } from './updates/native'
+import { findApk } from './updates/apk'
+import { apkDeps, appVersion, stageBundle } from './updates/native'
 import { useResumeCount } from './updates/useResumeCount'
 import type { Mirror } from './storage/mirror'
 
@@ -23,7 +24,9 @@ export interface Ready {
   mirror: Mirror
 }
 
-function Connected({ ready, view }: { ready: Ready; view: ManagerView }): React.JSX.Element | null {
+type CheckForUpdates = () => Promise<'ready' | 'current' | 'app'>
+
+function Connected({ ready, view, checkForUpdates }: { ready: Ready; view: ManagerView; checkForUpdates: CheckForUpdates }): React.JSX.Element | null {
   const { manager, mirror } = ready
   const { credentials } = view
   const deps = useMemo<AppDeps>(() => {
@@ -53,8 +56,10 @@ function Connected({ ready, view }: { ready: Ready; view: ManagerView }): React.
               void resetNativePush()
               manager.loggedOut()
             },
+            checkForUpdates,
+            appVersion,
           }),
-    [credentials, mirror, manager],
+    [credentials, mirror, manager, checkForUpdates],
   )
   const permission = useMemo(() => permissionDeps(), [])
   if (host === undefined) return null
@@ -92,10 +97,10 @@ function Pairing({ manager }: { manager: Manager }): React.JSX.Element {
   )
 }
 
-function Screen({ ready, view }: { ready: Ready; view: ManagerView }): React.JSX.Element | null {
+function Screen({ ready, view, checkForUpdates }: { ready: Ready; view: ManagerView; checkForUpdates: CheckForUpdates }): React.JSX.Element | null {
   const { manager } = ready
   if (view.status === 'loading') return null
-  if (view.status === 'connected') return <Connected ready={ready} view={view} />
+  if (view.status === 'connected') return <Connected ready={ready} view={view} checkForUpdates={checkForUpdates} />
   setUiLocale(systemLocale(localeIdentifier()))
   if (view.status === 'revoked')
     return (
@@ -122,10 +127,19 @@ export function Root({ ready }: { ready: Ready }): React.JSX.Element {
   const view = useSyncExternalStore(manager.subscribe, manager.view)
   const base = updateBase(view.credentials?.hub)
   const deps = useMemo(() => (base === undefined ? undefined : apkDeps(base)), [base])
+  const [asked, setAsked] = useState(0)
+  const checkForUpdates = useCallback<CheckForUpdates>(async () => {
+    if (deps === undefined) return 'current'
+    if ((await findApk(deps)) !== undefined) {
+      setAsked((value) => value + 1)
+      return 'app'
+    }
+    return (await stageBundle(base)) ? 'ready' : 'current'
+  }, [deps, base])
   return (
     <View style={styles.root}>
-      <Screen ready={ready} view={view} />
-      {deps === undefined ? null : <UpdateBanner deps={deps} checks={checks} />}
+      <Screen ready={ready} view={view} checkForUpdates={checkForUpdates} />
+      {deps === undefined ? null : <UpdateBanner deps={deps} checks={checks + asked} />}
       <ConfirmScreen
         view={{
           pending: view.pending === undefined ? undefined : { hub: hubName(view.pending.hub) },

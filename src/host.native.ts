@@ -19,6 +19,8 @@ export interface PhoneHostDeps {
   onOutdated: () => void
   onUnauthorized: () => void
   onLoggedOut: () => void
+  checkForUpdates: () => Promise<'ready' | 'current' | 'app'>
+  appVersion: string
 }
 
 function attempt(run: () => void): Promise<void> {
@@ -141,5 +143,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     onOutdated: deps.onOutdated,
     onUnauthorized: deps.onUnauthorized,
     onLoggedOut: deps.onLoggedOut,
+    checkForUpdates: deps.checkForUpdates,
+    appVersion: deps.appVersion,
   }
 }

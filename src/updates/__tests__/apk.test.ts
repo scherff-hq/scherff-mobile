@@ -1,4 +1,4 @@
-import { applyApk, checkApk, failureDetail, parseLatest } from '../apk'
+import { applyApk, checkApk, failureDetail, findApk, parseLatest } from '../apk'
 import type { ApkDeps, ApkInfo } from '../apk'
 
 const info: ApkInfo = { versionCode: 12, versionName: '0.1.0', sha256: 'a'.repeat(64), size: 5, url: 'https://hub.test/ota/apk/12.apk', notes: 'n' }
@@ -24,6 +24,22 @@ describe('parseLatest', () => {
     expect(parseLatest({ ...info, sha256: 'short' })).toBeUndefined()
     expect(parseLatest({ versionCode: 'x' })).toBeUndefined()
     expect(parseLatest(null)).toBeUndefined()
+  })
+})
+
+describe('findApk', () => {
+  it('returns the newer entry and nothing when the installed one is current', async () => {
+    await expect(findApk(deps())).resolves.toEqual(info)
+    await expect(findApk(deps({ installedVersionCode: 12 }))).resolves.toBeUndefined()
+  })
+
+  it('says why a check failed so the settings button can show it', async () => {
+    await expect(findApk(deps({ fetch: () => Promise.resolve(new Response('', { status: 404 })) }))).rejects.toThrow('the hub answered 404')
+    await expect(findApk(deps({ fetch: () => Promise.resolve(Response.json({ nope: 1 })) }))).rejects.toThrow('the hub sent an unreadable update entry')
+    await expect(findApk(deps({ fetch: () => Promise.resolve(Response.json({ ...info, url: 'https://evil.test/12.apk' })) }))).rejects.toThrow(
+      'the update points at https://evil.test, not https://hub.test',
+    )
+    await expect(findApk(deps({ fetch: () => Promise.reject(new Error('offline')) }))).rejects.toThrow('offline')
   })
 })
 

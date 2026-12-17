@@ -183,6 +183,8 @@ describe('phone host with the native file actions', () => {
     onOutdated: jest.fn(),
     onUnauthorized: jest.fn(),
     onLoggedOut: jest.fn(),
+    checkForUpdates: jest.fn(),
+    appVersion: '0.1.0 (3)',
   })
 
   afterEach(() => {

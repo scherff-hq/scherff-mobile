@@ -24,12 +24,16 @@ export const hotUpdater = HotUpdater.init({
   },
 })
 
-export async function stageBundle(base: string | undefined): Promise<void> {
-  if (base === undefined) return
+export async function stageBundle(base: string | undefined): Promise<boolean> {
+  if (base === undefined) return false
   bundleBase = base
   const update = await hotUpdater.checkForUpdate({ updateStrategy: 'fingerprint' })
-  if (update !== null) await update.updateBundle()
+  if (update === null) return false
+  await update.updateBundle()
+  return true
 }
+
+export const appVersion = `${installer.versionName} (${String(installer.versionCode)})`
 
 export function apkDeps(baseUrl: string): ApkDeps {
   const folder = `${CachesDirectoryPath}/${installer.apkFolder}`

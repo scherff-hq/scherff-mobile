@@ -38,6 +38,8 @@ function deps(over: Partial<PhoneHostDeps> = {}): PhoneHostDeps {
     onOutdated: jest.fn(),
     onUnauthorized: jest.fn(),
     onLoggedOut: jest.fn(),
+    checkForUpdates: jest.fn(),
+    appVersion: '0.1.0 (3)',
     ...over,
   }
 }
@@ -61,6 +63,14 @@ describe('phone host', () => {
     expect(given.onOutdated).toHaveBeenCalledTimes(1)
     expect(given.onUnauthorized).toHaveBeenCalledTimes(1)
     expect(given.onLoggedOut).toHaveBeenCalledTimes(1)
+  })
+
+  it('hands the update check and the app version to the settings button', () => {
+    const given = deps()
+    const host = createPhoneHost(given)
+    void host.checkForUpdates?.()
+    expect(given.checkForUpdates).toHaveBeenCalledTimes(1)
+    expect(host.appVersion).toBe('0.1.0 (3)')
   })
 
   it('keeps drafts and folder state in the mirror and refuses keys outside it', async () => {

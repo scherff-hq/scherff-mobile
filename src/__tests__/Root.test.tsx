@@ -11,11 +11,13 @@ jest.mock('@dr.pogodin/react-native-fs', () => ({ CachesDirectoryPath: '/cache',
 
 jest.mock('../push/native', () => ({ startNativePush: () => () => undefined, resetNativePush: () => Promise.resolve(), permissionDeps: () => undefined }))
 
+const mockUpdates: { latest: unknown; staged: boolean } = { latest: undefined, staged: false }
+
 const mockApkDeps = jest.fn((baseUrl: string) => ({
   baseUrl,
   installedVersionCode: 1,
   folder: '/cache/apk-updates',
-  fetch: () => Promise.reject(new Error('offline')),
+  fetch: () => (mockUpdates.latest === undefined ? Promise.reject(new Error('offline')) : Promise.resolve(Response.json(mockUpdates.latest))),
   download: jest.fn(),
   hash: jest.fn(),
   install: jest.fn(),
@@ -23,7 +25,11 @@ const mockApkDeps = jest.fn((baseUrl: string) => ({
   onInstallResult: () => jest.fn(),
 }))
 
-jest.mock('../updates/native', () => ({ apkDeps: (baseUrl: string) => mockApkDeps(baseUrl) }))
+jest.mock('../updates/native', () => ({
+  apkDeps: (baseUrl: string) => mockApkDeps(baseUrl),
+  stageBundle: () => Promise.resolve(mockUpdates.staged),
+  appVersion: '0.1.0 (1)',
+}))
 
 const scanned: {
   onBarcodeScanned?: ((codes: { rawValue?: string }[]) => void) | undefined
@@ -52,7 +58,15 @@ jest.mock('react-native-vision-camera-barcode-scanner', () => ({
 }))
 
 const shown: {
-  host: { hub: unknown; pairAgain?: () => void; onOutdated?: () => void; onUnauthorized?: () => void; onLoggedOut?: () => void }
+  host: {
+    hub: unknown
+    checkForUpdates?: () => Promise<string>
+    appVersion?: string
+    pairAgain?: () => void
+    onOutdated?: () => void
+    onUnauthorized?: () => void
+    onLoggedOut?: () => void
+  }
   key: string | null
 }[] = []
 
@@ -114,6 +128,8 @@ async function mount(manager: Manager) {
 beforeEach(() => {
   shown.length = 0
   mockApkDeps.mockClear()
+  mockUpdates.latest = undefined
+  mockUpdates.staged = false
 })
 
 afterEach(() => {
@@ -131,6 +147,28 @@ describe('Root', () => {
     const paired = build({ token: TOKEN, hub: true })
     await mount(paired.manager)
     expect(mockApkDeps).toHaveBeenCalledWith('https://hub.example.test/scherff')
+  })
+
+  it('checks for updates from the settings button, shows the banner for a newer app and reports a bundle or nothing new', async () => {
+    const paired = build({ token: TOKEN, hub: true })
+    await mount(paired.manager)
+    const host = shown.at(-1)?.host
+    expect(host?.appVersion).toBe('0.1.0 (1)')
+    await expect(host?.checkForUpdates?.()).rejects.toThrow('offline')
+    mockUpdates.staged = true
+    mockUpdates.latest = { versionCode: 1, versionName: '0.1.0', sha256: 'a'.repeat(64), size: 5, url: 'https://hub.example.test/ota/apk/1.apk', notes: '' }
+    await expect(host?.checkForUpdates?.()).resolves.toBe('ready')
+    mockUpdates.staged = false
+    await expect(host?.checkForUpdates?.()).resolves.toBe('current')
+    expect(screen.queryByText(/0\.1\.1/)).toBeNull()
+    mockUpdates.latest = { versionCode: 2, versionName: '0.1.1', sha256: 'a'.repeat(64), size: 5, url: 'https://hub.example.test/ota/apk/2.apk', notes: '' }
+    let outcome: string | undefined
+    await act(async () => {
+      outcome = await host?.checkForUpdates?.()
+      await settle()
+    })
+    expect(outcome).toBe('app')
+    expect(screen.getByText(/0\.1\.1/)).toBeTruthy()
   })
 
   it('shows the pair screen when nothing is stored and complains about a bad pasted link', async () => {

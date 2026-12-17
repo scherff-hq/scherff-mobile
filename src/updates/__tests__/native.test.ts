@@ -16,7 +16,7 @@ jest.mock('react-native', () => ({
 }))
 
 import { HotUpdater } from '@hot-updater/react-native'
-import { apkDeps, stageBundle } from '../native'
+import { apkDeps, appVersion, stageBundle } from '../native'
 
 const mockInit = HotUpdater.init as unknown as jest.Mock<unknown, [{ baseURL: () => string }]>
 
@@ -32,22 +32,28 @@ beforeEach(() => {
 
 describe('stageBundle', () => {
   it('checks nothing before a hub is paired', async () => {
-    await stageBundle(undefined)
+    await expect(stageBundle(undefined)).resolves.toBe(false)
     expect(mockCheck).not.toHaveBeenCalled()
   })
 
   it('asks the paired hub for bundles', async () => {
     const updateBundle = jest.fn()
     mockCheck.mockResolvedValue({ updateBundle })
-    await stageBundle('https://hub.example.test/scherff')
+    await expect(stageBundle('https://hub.example.test/scherff')).resolves.toBe(true)
     expect(resolvedBase()).toBe('https://hub.example.test/scherff/ota/hot-updater')
     expect(updateBundle).toHaveBeenCalledTimes(1)
   })
 
   it('follows the hub when the phone is paired to another one', async () => {
     mockCheck.mockResolvedValue(null)
-    await stageBundle('https://other.example.test')
+    await expect(stageBundle('https://other.example.test')).resolves.toBe(false)
     expect(resolvedBase()).toBe('https://other.example.test/ota/hot-updater')
+  })
+})
+
+describe('appVersion', () => {
+  it('names the installed app version and its code', () => {
+    expect(appVersion).toBe('1.0.0 (3)')
   })
 })
 
