@@ -1,35 +1,33 @@
 import { PermissionsAndroid } from 'react-native'
 import { audioForm, createRecorder, nativeRecorder } from '../recorder.native'
 
-jest.mock('@dr.pogodin/react-native-fs', () => ({ unlink: jest.fn(() => Promise.resolve()) }))
-
 function setup(granted = true) {
-  const player = { startRecorder: jest.fn().mockResolvedValue('file:///x'), stopRecorder: jest.fn().mockResolvedValue('file:///data/voice-1.mp4') }
+  const native = {
+    start: jest.fn().mockResolvedValue('/cache/voice.m4a'),
+    stop: jest.fn().mockResolvedValue({ uri: 'file:///cache/voice.m4a', durationMs: 2500 }),
+    cancel: jest.fn().mockResolvedValue(undefined),
+  }
   const requestMicrophone = jest.fn().mockResolvedValue(granted)
-  const times = [1000, 3500]
-  const now = jest.fn(() => times.shift() ?? 0)
-  const remove = jest.fn().mockResolvedValue(undefined)
-  return { player, requestMicrophone, remove, recorder: createRecorder({ player, requestMicrophone, now, remove }) }
+  return { native, requestMicrophone, recorder: createRecorder({ native, requestMicrophone }) }
 }
 
 describe('native recorder', () => {
   it('answers denied without recording when the microphone permission is refused', async () => {
-    const { recorder, player } = setup(false)
+    const { recorder, native } = setup(false)
     await expect(recorder.start()).resolves.toBe('denied')
-    expect(player.startRecorder).not.toHaveBeenCalled()
+    expect(native.start).not.toHaveBeenCalled()
   })
 
-  it('answers denied when the platform recorder fails to start', async () => {
-    const { recorder, player } = setup()
-    player.startRecorder.mockRejectedValue(new Error('busy'))
+  it('answers denied when the native recorder fails to start', async () => {
+    const { recorder, native } = setup()
+    native.start.mockRejectedValue(new Error('busy'))
     await expect(recorder.start()).resolves.toBe('denied')
   })
 
-  it('records mono AAC in an mp4 container and returns an m4a audio with its duration', async () => {
-    const { recorder, player } = setup()
+  it('returns an m4a audio with the duration and file uri from the native recorder', async () => {
+    const { recorder } = setup()
     await expect(recorder.start()).resolves.toBe('ok')
-    expect(player.startRecorder).toHaveBeenCalledWith(undefined, expect.objectContaining({ AudioChannels: 1, AudioEncoderAndroid: 3, OutputFormatAndroid: 2 }))
-    await expect(recorder.stop()).resolves.toEqual({ name: 'voice.m4a', type: 'audio/mp4', durationMs: 2500, uri: 'file:///data/voice-1.mp4' })
+    await expect(recorder.stop()).resolves.toEqual({ name: 'voice.m4a', type: 'audio/mp4', durationMs: 2500, uri: 'file:///cache/voice.m4a' })
   })
 
   it('rejects stop when nothing is recording', async () => {
@@ -37,36 +35,21 @@ describe('native recorder', () => {
     await expect(recorder.stop()).rejects.toThrow('not recording')
   })
 
-  it('cancel stops the platform recorder once and a later stop rejects', async () => {
-    const { recorder, player } = setup()
+  it('passes a too short recording rejection through to the caller', async () => {
+    const { recorder, native } = setup()
+    native.stop.mockRejectedValue(new Error('too short'))
     await recorder.start()
-    recorder.cancel()
-    recorder.cancel()
-    expect(player.stopRecorder).toHaveBeenCalledTimes(1)
+    await expect(recorder.stop()).rejects.toThrow('too short')
     await expect(recorder.stop()).rejects.toThrow('not recording')
   })
 
-  it('deletes the previous recording when a new one starts and keeps only the last', async () => {
-    const { recorder, player, remove } = setup()
+  it('cancel stops the native recorder once and a later stop rejects', async () => {
+    const { recorder, native } = setup()
     await recorder.start()
-    expect(remove).not.toHaveBeenCalled()
-    await recorder.stop()
-    player.stopRecorder.mockResolvedValue('file:///data/voice-2.mp4')
-    await recorder.start()
-    expect(remove).toHaveBeenCalledTimes(1)
-    expect(remove).toHaveBeenCalledWith('file:///data/voice-1.mp4')
-    await recorder.stop()
-    await recorder.start()
-    expect(remove).toHaveBeenLastCalledWith('file:///data/voice-2.mp4')
-    expect(remove).toHaveBeenCalledTimes(2)
-  })
-
-  it('still starts when the old file cannot be deleted', async () => {
-    const { recorder, remove } = setup()
-    await recorder.start()
-    await recorder.stop()
-    remove.mockRejectedValue(new Error('gone'))
-    await expect(recorder.start()).resolves.toBe('ok')
+    recorder.cancel()
+    recorder.cancel()
+    expect(native.cancel).toHaveBeenCalledTimes(1)
+    await expect(recorder.stop()).rejects.toThrow('not recording')
   })
 
   it('asks the runtime microphone permission', async () => {
