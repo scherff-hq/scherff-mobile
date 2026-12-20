@@ -5,6 +5,7 @@ import { TerminalView } from '@scherff/ui'
 import type { KeyValue, LocalFiles, PickedFile, UiHost } from '@scherff/ui'
 import { createLocalFiles, nativeFileActions } from './app/files'
 import { createNativeSocketFactory } from './app/native-socket'
+import { audioForm, nativeRecorder } from './recorder.native'
 import type { NativeSocketConstructor } from './app/native-socket'
 import { hubUrl } from './hub/address'
 import type { Credentials } from './app/manager'
@@ -138,6 +139,8 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
     ...(files === undefined ? {} : { files }),
     TerminalView,
+    recorder: nativeRecorder(),
+    audioForm,
     hub: { origin: hubOrigin(deps.credentials), auth: { bearer: deps.credentials.token } },
     socketFactory: createNativeSocketFactory(deps.credentials.token, deps.socket),
     pairAgain: deps.pairAgain,

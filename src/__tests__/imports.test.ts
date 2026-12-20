@@ -16,6 +16,7 @@ const ALLOWED = [
   'react-native-webview',
   'react-native-vision-camera-barcode-scanner',
   '@hot-updater/react-native',
+  'react-native-audio-recorder-player',
 ]
 const SRC = join(__dirname, '..')
 const IMPORT = /(?:from|import)\s+['"]([^'"]+)['"]/g
