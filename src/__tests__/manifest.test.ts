@@ -30,6 +30,13 @@ describe('android manifest', () => {
     expect(declared('VIBRATE')).toBe(true)
   })
 
+  it('offers the app in the share menu for one or several items of any kind', () => {
+    const filter = MANIFEST.split('<intent-filter>').find((part) => part.includes('android.intent.action.SEND"'))
+    expect(filter).toContain('android.intent.action.SEND_MULTIPLE')
+    expect(filter).toContain('android.intent.category.DEFAULT')
+    expect(filter).toContain('android:mimeType="*/*"')
+  })
+
   it('declares the permissions behind every permission request the code makes', () => {
     const wanted = [
       ...new Set(

@@ -10,7 +10,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
-import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.BaseActivityEventListener
@@ -116,7 +115,7 @@ class GalleryModule(private val context: ReactApplicationContext) : ReactContext
     executor.execute {
       try {
         val files = Arguments.createArray()
-        for (uri in uris) files.pushMap(fileOf(uri))
+        for (uri in uris) files.pushMap(fileOf(context, uri))
         promise.resolve(files)
       } catch (error: Exception) {
         promise.reject("pick_failed", error.message ?: "the files could not be read", error)
@@ -159,28 +158,6 @@ class GalleryModule(private val context: ReactApplicationContext) : ReactContext
     item.putString("id", id.toString())
     if (video) item.putDouble("durationMs", cursor.getLong(5).toDouble())
     return item
-  }
-
-  private fun fileOf(uri: Uri): WritableMap {
-    val type = context.contentResolver.getType(uri) ?: "application/octet-stream"
-    var name = "file"
-    var size = 0L
-    context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { cursor ->
-      if (cursor.moveToFirst()) {
-        name = cursor.getString(0) ?: name
-        size = cursor.getLong(1)
-      }
-    }
-    return described(uri, name, type, size)
-  }
-
-  private fun described(uri: Uri, name: String, type: String, size: Long): WritableMap {
-    val file = Arguments.createMap()
-    file.putString("uri", uri.toString())
-    file.putString("name", name)
-    file.putString("type", type)
-    file.putDouble("size", size.toDouble())
-    return file
   }
 
   private companion object {

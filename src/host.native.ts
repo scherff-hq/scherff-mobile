@@ -7,6 +7,7 @@ import { createLocalFiles, nativeFileActions } from './app/files'
 import { createNativeSocketFactory } from './app/native-socket'
 import { nativeGallery } from './gallery.native'
 import { audioForm, nativeRecorder } from './recorder.native'
+import { nativeShares } from './shares.native'
 import type { NativeSocketConstructor } from './app/native-socket'
 import { hubUrl } from './hub/address'
 import type { Credentials } from './app/manager'
@@ -126,6 +127,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
       ? undefined
       : createLocalFiles({ origin: hubOrigin(deps.credentials), token: deps.credentials.token, native, cacheLimit: FILE_CACHE_BYTES })
   const gallery = nativeGallery()
+  const shares = nativeShares()
   return {
     platform: 'android',
     storage: mirrorStorage(deps.mirror),
@@ -141,6 +143,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
     ...(files === undefined ? {} : { files }),
     ...(gallery === undefined ? {} : { gallery }),
+    ...(shares === undefined ? {} : { shares }),
     TerminalView,
     recorder: nativeRecorder(),
     audioForm,

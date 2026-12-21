@@ -133,7 +133,7 @@
   },
   "android": {
     "engine": "hot-updater/interface@1",
-    "hash": "db24d8f47795296f97fd07538babad946d56225f33d7879cc416f424ec8239a2",
+    "hash": "bf3185652cdf58523bf52ab894be7e69104c79da2f3063db51410fc06a629725",
     "sources": [
       {
         "type": "contents",
@@ -301,7 +301,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "0dbb771e5a4aff3f157f9ce2809e7a91ee4eda569157490cfc2d5bb0a7fa4111"
+        "hash": "0b69c253c20c9e36b3146ecdf1f9a5a9c859845f5a3be9fa85b381c2cb57f4a8"
       },
       {
         "type": "file",
@@ -381,7 +381,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "66ba5ff5b3f0b19dea4e4b1df9a92d59d11dd3ba835b53b9fe920222f1110047"
+        "hash": "965c61651dfc5e6cf98af41849c3b6eb2c449f73b296b279ec44399c9043879d"
       },
       {
         "type": "file",
@@ -390,6 +390,22 @@
           "extra-source"
         ],
         "hash": "75e13d0bf2bfac6336c12294a16a00711afdaf69f02cf6e738a22bf469d63cb0"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/IncomingShareModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "baddbf172fdb442a1f619020c7ae088699625c18665240524934ff58b2428c8f"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/IncomingSharePackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "0aa7f28be0819116263e7a92b9a056da4cc233ea3ccd860caf5582e27a139cdf"
       },
       {
         "type": "file",
@@ -405,7 +421,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "67407e2d2e2bfc1a62afd0c401c0c80e87ba7de5dfa366bedbd5afe8ffb98d29"
+        "hash": "b4fc993738e8d6958cdd7fe1c593aac4da69fa94834db0aad1832d708e9d3269"
       },
       {
         "type": "file",
@@ -413,7 +429,15 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "aaef2d02055067db646a8bccdd8b8895fb3e7637b03a8468cd5ae63caa544b63"
+        "hash": "2a8ce9272c36eb88e77c9cef69e8631d1623339c21ef170cb36ab089760b6ee8"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/PickedFiles.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "9eb22e20ab7ebd9acebf46c4455681fb9934538d1e34c0e930887bfa15b36aaa"
       },
       {
         "type": "file",

@@ -1,5 +1,6 @@
 package com.scherffhq.mobile
 
+import android.content.Intent
 import android.os.Bundle
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -11,6 +12,11 @@ class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     supportFragmentManager.fragmentFactory = RNScreensFragmentFactory()
     super.onCreate(savedInstanceState)
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    if (IncomingShareModule.isShare(intent)) setIntent(intent)
+    super.onNewIntent(intent)
   }
 
   override fun getMainComponentName(): String = "ScherffMobile"
