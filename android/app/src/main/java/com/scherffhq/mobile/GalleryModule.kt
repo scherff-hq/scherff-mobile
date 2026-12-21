@@ -137,12 +137,11 @@ class GalleryModule(private val context: ReactApplicationContext) : ReactContext
   private fun query(offset: Int, limit: Int): Cursor? {
     val selection = "${MediaStore.Files.FileColumns.MEDIA_TYPE} IN (?, ?)"
     val wanted = arrayOf(MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE.toString(), MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO.toString())
-    val order = arrayOf(MediaStore.Files.FileColumns.DATE_ADDED, MediaStore.Files.FileColumns._ID)
+    val order = "${MediaStore.Files.FileColumns.DATE_ADDED} DESC, ${MediaStore.Files.FileColumns._ID} DESC"
     val options = Bundle().apply {
       putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection)
       putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, wanted)
-      putStringArray(ContentResolver.QUERY_ARG_SORT_COLUMNS, order)
-      putInt(ContentResolver.QUERY_ARG_SORT_DIRECTION, ContentResolver.QUERY_SORT_DIRECTION_DESCENDING)
+      putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, order)
       putInt(ContentResolver.QUERY_ARG_LIMIT, limit)
       putInt(ContentResolver.QUERY_ARG_OFFSET, offset)
     }
