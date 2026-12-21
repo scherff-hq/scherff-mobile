@@ -19,6 +19,7 @@ class MainApplication : Application(), ReactApplication {
         add(PushPackage())
         add(FileActionsPackage())
         add(VoiceRecorderPackage())
+        add(GalleryPackage())
       },
       jsBundleFilePath = HotUpdater.getJSBundleFile(applicationContext),
     )

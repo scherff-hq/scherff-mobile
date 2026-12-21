@@ -5,6 +5,7 @@ import { TerminalView } from '@scherff/ui'
 import type { KeyValue, LocalFiles, PickedFile, UiHost } from '@scherff/ui'
 import { createLocalFiles, nativeFileActions } from './app/files'
 import { createNativeSocketFactory } from './app/native-socket'
+import { nativeGallery } from './gallery.native'
 import { audioForm, nativeRecorder } from './recorder.native'
 import type { NativeSocketConstructor } from './app/native-socket'
 import { hubUrl } from './hub/address'
@@ -124,6 +125,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     native === undefined
       ? undefined
       : createLocalFiles({ origin: hubOrigin(deps.credentials), token: deps.credentials.token, native, cacheLimit: FILE_CACHE_BYTES })
+  const gallery = nativeGallery()
   return {
     platform: 'android',
     storage: mirrorStorage(deps.mirror),
@@ -138,6 +140,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     posterUrl: async (fileId) => (await fetchFile(deps, `${fileId}/poster`)).uri,
     download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
     ...(files === undefined ? {} : { files }),
+    ...(gallery === undefined ? {} : { gallery }),
     TerminalView,
     recorder: nativeRecorder(),
     audioForm,

@@ -133,7 +133,7 @@
   },
   "android": {
     "engine": "hot-updater/interface@1",
-    "hash": "b046144d3ab25f7813fb65a620af3727f986f4beaa4f77c6c93d7e340a15c31f",
+    "hash": "db24d8f47795296f97fd07538babad946d56225f33d7879cc416f424ec8239a2",
     "sources": [
       {
         "type": "contents",
@@ -301,7 +301,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "85f556467209564bb6da4fcd16bdeef7108c0cca05055d477d54f4fa409eee21"
+        "hash": "0dbb771e5a4aff3f157f9ce2809e7a91ee4eda569157490cfc2d5bb0a7fa4111"
       },
       {
         "type": "file",
@@ -377,6 +377,22 @@
       },
       {
         "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/GalleryModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "66ba5ff5b3f0b19dea4e4b1df9a92d59d11dd3ba835b53b9fe920222f1110047"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/GalleryPackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "75e13d0bf2bfac6336c12294a16a00711afdaf69f02cf6e738a22bf469d63cb0"
+      },
+      {
+        "type": "file",
         "filePath": "android/app/src/main/java/com/scherffhq/mobile/InstallResultReceiver.kt",
         "reasons": [
           "extra-source"
@@ -397,7 +413,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "107897c5637d5ff8007c6a3e1a542a85eb2f82cd96be74ee4790d57116cae618"
+        "hash": "aaef2d02055067db646a8bccdd8b8895fb3e7637b03a8468cd5ae63caa544b63"
       },
       {
         "type": "file",
@@ -653,7 +669,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "3b836c4b3c2850d1b78801a0b40e73e45d7f7e87db078a9360e78b43ba63c887"
+        "hash": "aa637b215e2a6d686f5da81a1095d8c827a6eaa12248d3b2bb36fc5ddfbe0258"
       },
       {
         "type": "file",

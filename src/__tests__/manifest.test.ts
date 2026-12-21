@@ -17,7 +17,7 @@ function used(pattern: RegExp): boolean {
 }
 
 function declared(permission: string): boolean {
-  return MANIFEST.includes(`<uses-permission android:name="android.permission.${permission}" />`)
+  return new RegExp(`<uses-permission android:name="android\\.permission\\.${permission}"( android:maxSdkVersion="\\d+")? />`).test(MANIFEST)
 }
 
 describe('android manifest', () => {

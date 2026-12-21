@@ -14,20 +14,20 @@ echo "size bytes: $size"
 
 badging=$("$AAPT" dump badging "$APK")
 echo "$badging" | grep -E "^package:|^native-code:|^minSdkVersion|^targetSdkVersion|^sdkVersion|^application-label:"
-echo "$badging" | grep -q "package: name='$EXPECTED_ID'" || { echo "unexpected application id" >&2; exit 1; }
+grep -q "package: name='$EXPECTED_ID'" <<<"$badging" || { echo "unexpected application id" >&2; exit 1; }
 
 manifest=$("$AAPT" dump xmltree --file AndroidManifest.xml "$APK")
 echo "$manifest" | grep -E "uses-permission|usesCleartextTraffic|allowBackup|networkSecurityConfig|debuggable" || true
-if echo "$manifest" | grep -qE "usesCleartextTraffic.*(true|0xffffffff)"; then
+if grep -qE "usesCleartextTraffic.*(true|0xffffffff)" <<<"$manifest"; then
   echo "manifest permits cleartext traffic" >&2
   exit 1
 fi
-echo "$manifest" | grep -q "allowBackup.*0x0" || { echo "allowBackup is not false" >&2; exit 1; }
+grep -qE "allowBackup\([^)]*\)=(false|.*\)0x0$)" <<<"$manifest" || { echo "allowBackup is not false" >&2; exit 1; }
 
 config=$("$AAPT" dump resources "$APK" | grep -A1 "xml/network_security_config" | grep -o "res/[^ ]*\.xml" | head -1)
 config_xml=$("$AAPT" dump xmltree --file "$config" "$APK")
 echo "$config_xml"
-if echo "$config_xml" | grep -q "cleartextTrafficPermitted.*true\|cleartextTrafficPermitted.*0xffffffff"; then
+if grep -qE "cleartextTrafficPermitted.*(true|0xffffffff)" <<<"$config_xml"; then
   if [ "$EXPECTED_ID" != "com.scherffhq.mobile.e2e" ]; then
     echo "network config permits cleartext traffic" >&2
     exit 1
