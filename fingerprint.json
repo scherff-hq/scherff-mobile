@@ -133,7 +133,7 @@
   },
   "android": {
     "engine": "hot-updater/interface@1",
-    "hash": "b2294cd26be7bd79679101458b89a93f2d6b658aec05fa8f194032e4076c6eb0",
+    "hash": "b046144d3ab25f7813fb65a620af3727f986f4beaa4f77c6c93d7e340a15c31f",
     "sources": [
       {
         "type": "contents",
@@ -301,7 +301,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "12b907dc8dbbe0c4d2b55079f3a495904857d96a45a0586d359d9fcb5e535774"
+        "hash": "85f556467209564bb6da4fcd16bdeef7108c0cca05055d477d54f4fa409eee21"
       },
       {
         "type": "file",
@@ -397,7 +397,7 @@
         "reasons": [
           "extra-source"
         ],
-        "hash": "ff2c2c29b08581c2f39b785f5fbdaeea163818f57a89fbe841cf70713e09ccd2"
+        "hash": "107897c5637d5ff8007c6a3e1a542a85eb2f82cd96be74ee4790d57116cae618"
       },
       {
         "type": "file",
@@ -438,6 +438,22 @@
           "extra-source"
         ],
         "hash": "fd41adc9d2476576f067301d182663d54be1f3d11a080649cb23beaa9a0070de"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/VoiceRecorderModule.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "09fd6c0ea48499914ceca1dfa931c218114dd23339d83d4c872d3b65f155ce6e"
+      },
+      {
+        "type": "file",
+        "filePath": "android/app/src/main/java/com/scherffhq/mobile/VoiceRecorderPackage.kt",
+        "reasons": [
+          "extra-source"
+        ],
+        "hash": "2bc906e488b84ee1d1aea0860a4afa856fc41df577cf6ca6be978bdf09d3a716"
       },
       {
         "type": "file",
