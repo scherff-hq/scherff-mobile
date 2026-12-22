@@ -113,9 +113,12 @@ async function download(deps: PhoneHostDeps, fileId: string, name: string): Prom
   }
 }
 
+async function cachedUri(files: LocalFiles, fileId: string, name: string): Promise<string> {
+  return (await files.cached(fileId)) ?? (await files.fetch(fileId, name, { onProgress: () => undefined, signal: new AbortController().signal }))
+}
+
 async function saveCached(files: LocalFiles, fileId: string, name: string): Promise<void> {
-  const uri = (await files.cached(fileId)) ?? (await files.fetch(fileId, name, { onProgress: () => undefined, signal: new AbortController().signal }))
-  await files.save(uri, name, '')
+  await files.save(await cachedUri(files, fileId, name), name, '')
 }
 
 const FILE_CACHE_BYTES = 512 * 1024 * 1024
@@ -138,7 +141,7 @@ export function createPhoneHost(deps: PhoneHostDeps): UiHost {
     copy: async (text) => {
       await Share.share({ message: text })
     },
-    fileUrl: async (fileId) => (await fetchFile(deps, fileId)).uri,
+    fileUrl: async (fileId) => (files === undefined ? (await fetchFile(deps, fileId)).uri : cachedUri(files, fileId, fileId)),
     posterUrl: async (fileId) => (await fetchFile(deps, `${fileId}/poster`)).uri,
     download: (fileId, name) => (files === undefined ? download(deps, fileId, name) : saveCached(files, fileId, name)),
     ...(files === undefined ? {} : { files }),

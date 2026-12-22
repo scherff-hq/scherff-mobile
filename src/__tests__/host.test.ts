@@ -1,5 +1,6 @@
 import { pick, saveDocuments } from '@react-native-documents/picker'
-import { downloadFile, unlink } from '@dr.pogodin/react-native-fs'
+import { NativeModules } from 'react-native'
+import { downloadFile, exists, readDir, unlink } from '@dr.pogodin/react-native-fs'
 import { createPhoneHost, dataUri, hubOrigin, mirrorStorage } from '../host.native'
 import type { PhoneHostDeps } from '../host.native'
 import { memoryMirror, TOKEN } from '../app/__tests__/support'
@@ -10,7 +11,15 @@ jest.mock('@react-native-documents/picker', () => ({
   errorCodes: { OPERATION_CANCELED: 'OPERATION_CANCELED' },
   isErrorWithCode: (error: unknown) => typeof error === 'object' && error !== null && 'code' in error,
 }))
-jest.mock('@dr.pogodin/react-native-fs', () => ({ CachesDirectoryPath: '/cache', downloadFile: jest.fn(), unlink: jest.fn(() => Promise.resolve()) }))
+jest.mock('@dr.pogodin/react-native-fs', () => ({
+  CachesDirectoryPath: '/cache',
+  downloadFile: jest.fn(),
+  exists: jest.fn(() => Promise.resolve(false)),
+  mkdir: jest.fn(() => Promise.resolve()),
+  moveFile: jest.fn(() => Promise.resolve()),
+  readDir: jest.fn(() => Promise.resolve([])),
+  unlink: jest.fn(() => Promise.resolve()),
+}))
 
 class StubReader {
   result: string | null = null
@@ -186,6 +195,42 @@ describe('phone host', () => {
     serve(200, {})
     await createPhoneHost(deps()).download('01HFILE', 'notes')
     expect(saveDocuments).toHaveBeenLastCalledWith({ sourceUris: ['file:///cache/01HFILE'], fileName: 'notes', mimeType: 'application/octet-stream' })
+  })
+
+  describe('with files kept on the phone', () => {
+    const modules = NativeModules as Record<string, unknown>
+    beforeEach(() => {
+      modules.FileActions = {}
+    })
+    afterEach(() => {
+      delete modules.FileActions
+    })
+
+    it('shows a picture from a file on the phone instead of carrying its bytes as text', async () => {
+      const fetcher = jest.fn()
+      serve(200, { 'content-type': 'image/jpeg' })
+      const host = createPhoneHost(deps({ fetch: fetcher as unknown as typeof fetch }))
+      expect(await host.fileUrl('01HFILE')).toBe('file:///cache/files/01HFILE/01HFILE')
+      expect(fetcher).not.toHaveBeenCalled()
+      expect(downloadFile).toHaveBeenLastCalledWith(
+        expect.objectContaining({ fromUrl: 'https://hub.example.test/scherff/api/files/01HFILE', headers: { authorization: `Bearer ${TOKEN}` } }),
+      )
+    })
+
+    it('shows a picture that is already on the phone without downloading it again', async () => {
+      const host = createPhoneHost(deps())
+      await Promise.resolve()
+      jest.mocked(downloadFile).mockClear()
+      jest.mocked(exists).mockResolvedValueOnce(true)
+      jest.mocked(readDir).mockResolvedValueOnce([{ path: '/cache/files/01HFILE/a.jpg', isFile: () => true }] as never)
+      expect(await host.fileUrl('01HFILE')).toBe('file:///cache/files/01HFILE/a.jpg')
+      expect(downloadFile).not.toHaveBeenCalled()
+    })
+
+    it('fails the picture when the hub refuses it', async () => {
+      serve(404, {})
+      await expect(createPhoneHost(deps()).fileUrl('01HFILE')).rejects.toThrow('404')
+    })
   })
 
   it('fails the download and clears the cache copy when the hub refuses or the save is cancelled', async () => {
